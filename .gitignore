@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.*-check/
+
+# Private measurements and exported practice sessions
+/keyboard/calibration*.json
+typing*.json
+conlang-practice*.json
+mirav-phone*.json
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+.signing/
+*.p12
+*.jks
+*.keystore
+*.pem
+*.key
+adbkey*
+local.properties

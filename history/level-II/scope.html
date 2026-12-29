@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level II · What does the mark change?</title>
+<style>
+  body { margin: 4vh auto; max-width: 640px; background: #f7f9fa; color: #15242e; font: 16px system-ui; }
+  nav { display: flex; justify-content: center; gap: .5rem; }
+  button { font: inherit; color: inherit; background: white; border: 1px solid #356b7d; border-radius: 2rem; padding: .55rem 1rem; cursor: pointer; }
+  button[aria-pressed=true] { background: #356b7d; color: white; }
+  svg { display: block; width: 100%; height: auto; }
+</style>
+<nav aria-label="Choose a meaning for the line">
+  <button aria-pressed="true">Uncertainty</button>
+  <button aria-pressed="false">Negation</button>
+</nav>
+<div aria-live="polite">
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" font-family="sans-serif" fill="#15242e">
+  <rect width="640" height="560" fill="#f7f9fa"/>
+  <text x="32" y="46" fill="#356b7d" font-size="17" font-weight="bold" letter-spacing="2">LEVEL II  /  EXPERIMENT 01</text>
+  <text id="question" x="32" y="91" font-size="32" font-weight="bold">What am I unsure about?</text>
+  <path d="M32 117H608 M32 257H608 M32 397H608" stroke="#bdcfd5"/>
+  <g font-size="33">
+    <text x="32" y="190">I saw <tspan x="135">you</tspan><tspan x="210">yesterday.</tspan></text>
+    <text x="32" y="330">I saw <tspan x="135">you</tspan><tspan x="210">yesterday.</tspan></text>
+    <text x="32" y="470">I saw <tspan x="135">you</tspan><tspan x="210">yesterday.</tspan></text>
+  </g>
+  <path d="M136 154H194 M211 294H373 M34 434H373" stroke="#bb4d28" stroke-width="5" stroke-linecap="round"/>
+  <g font-size="21" fill="#356b7d">
+    <text class="reading" x="32" y="233">I saw someone yesterday. Was it you?</text>
+    <text class="reading" x="32" y="373">I saw you. Was it yesterday?</text>
+    <text class="reading" x="32" y="513">Did I see you yesterday? I’m not sure.</text>
+  </g>
+</svg>
+</div>
+<script>
+  const buttons = document.querySelectorAll('button');
+  const lines = document.querySelectorAll('#question, .reading');
+  const readings = [Array.from(lines, line => line.textContent), [
+    'What am I denying?',
+    'I saw someone yesterday, but not you.',
+    'I saw you, but not yesterday.',
+    'It’s not true that I saw you yesterday.'
+  ]];
+  buttons.forEach((button, mode) => button.onclick = () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    lines.forEach((line, i) => line.textContent = readings[mode][i]);
+  });
+</script>
+</html>

@@ -1,0 +1,72 @@
+:root { color-scheme:dark; font:14px system-ui,sans-serif; color:#fff; background:#000; --line:#2b2b2b; --accent:#ff4d4d; --muted:#aaa; --panel:#0a0a0a; accent-color:var(--accent) }
+* { box-sizing:border-box }
+.row { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+strong { letter-spacing:.12em; margin-right:10px }
+.spacer { flex:1 }
+.writer { display:grid; grid-template-columns:minmax(0,1fr) 320px; min-height:calc(100dvh - 70px) }
+aside,article { padding:clamp(18px,3vw,42px); min-width:0 }
+aside { border-left:1px solid var(--line); padding:26px 20px }
+article { display:flex; flex-direction:column; gap:16px }
+h2 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; margin:0 }
+h3 { font:inherit; margin:22px 0 10px }
+p { line-height:1.6; font-size:13px }
+button,textarea { border-radius:7px; border:1px solid var(--line); color:inherit; background:#000; padding:8px 10px; font:inherit }
+button,summary { font-size:13px; cursor:pointer }
+input[type=range] { cursor:pointer; width:clamp(90px,16vw,180px) }
+output { font-variant-numeric:tabular-nums }
+button:hover:not(:disabled),button[aria-pressed=true],.primary { border-color:var(--accent) }
+button[aria-pressed=true] { box-shadow:inset 0 -2px var(--accent) }
+button:disabled { opacity:.5; cursor:default }
+.primary { font-weight:600 }
+:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+.lookup { width:100%; padding:9px; color:inherit; font:inherit; background:#000; border:1px solid var(--line); border-radius:7px }
+.entry { display:grid; grid-template-columns:90px 58px 1fr; align-items:center; width:100%; text-align:left; margin-bottom:6px; overflow-wrap:anywhere }
+.entry img { height:40px; max-width:84px; object-fit:contain; border-radius:4px }
+
+.keys,.examples { display:grid; gap:5px }
+.keys button { padding:7px 0 }
+.keys svg { display:block; width:34px; max-width:100%; margin:0 auto 6px }
+
+aside details { margin-top:24px; border-top:1px solid var(--line); padding-top:18px }
+.examples { grid-template-columns:repeat(3,1fr); text-align:center }
+.examples img { display:block; height:60px; margin:0 auto 4px; border-radius:6px }
+.workspace { flex:1; min-height:260px; max-height:70vh; overflow:auto; background:#000; border:1px solid var(--line); border-radius:10px; padding:12px }
+.workspace img { display:block; height:auto }
+.workspace p { margin:16px }
+textarea { resize:vertical; font-size:18px; padding:16px; line-height:1.6; min-height:140px; width:100% }
+[role=status] { border-left:2px solid var(--accent); padding-left:10px }
+[role=status]:empty { display:none }
+@media(min-width:761px){ aside { position:sticky; top:0; max-height:calc(100dvh - 68px); overflow:auto } }
+
+.session { border-bottom:1px solid var(--line); padding:10px 24px; font-variant-numeric:tabular-nums }
+.session p { margin:5px 0 0 }
+.session b { color:var(--accent) }
+.trainer { max-width:940px; margin:auto; font-variant-numeric:tabular-nums }
+.trainer p { margin:0 }
+.drill { border:1px solid var(--line); border-radius:10px; padding:14px; cursor:text; text-align:center }
+.drill:focus { outline:none; border-color:var(--accent) }
+.drill img { max-width:100%; height:auto; display:block; margin:auto }
+.completed { opacity:.5 }
+.transcript { margin:12px auto 6px; font:18px/1.8 monospace; overflow-wrap:anywhere }
+.transcript span { white-space:pre-wrap }
+.cursor { border-bottom:3px solid var(--accent); color:var(--accent) }
+.cue { min-height:1.5em; margin-top:8px }
+.cue b { color:var(--accent) }
+.progress progress { flex:1; min-width:65px; height:6px }
+.progress strong { letter-spacing:normal }
+.spacekey { display:block; width:40%; margin:6px auto 0 }
+.keyboard .target { border-color:var(--accent); box-shadow:inset 0 -2px var(--accent) }
+.spacekey.lit { background:#b50000 }
+.results { border-left:2px solid var(--accent); padding-left:14px }
+.keyboard { width:min(100%,720px); margin-inline:auto; container-type:inline-size }
+.keyboard p { margin:0 0 8px; font-size:12px }
+.keyrow { display:flex; gap:.55%; margin-bottom:4px }
+
+.keyrow:nth-of-type(2) button:first-child { margin-left:2% }
+.keyrow:nth-of-type(3) button:first-child { margin-left:6% }
+.keyrow button { flex:0 0 7.6%; min-width:0; padding:3px 0 5px; font-size:clamp(14px,3cqw,20px); line-height:1.15 }
+.keyrow small { display:block; font-size:10px; text-align:left; padding-left:12%; color:var(--accent) }
+.keyrow button.lit,.keyrow button:active { background:#b50000; border-color:var(--accent) }
+.keyrow button.lit small,.keyrow button:active small { color:white }
+
+@media(max-width:760px){ .writer{display:block}.workspace{min-height:170px} }

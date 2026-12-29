@@ -1,0 +1,36 @@
+Mirav — licensing by material
+Copyright (c) 2026 veaxess and contributors
+
+The two licenses cover different parts of Mirav. They are not alternatives
+for the same material. Third-party materials retain their own terms.
+
+Software — MIT (see LICENSE-MIT)
+
+The MIT license covers Mirav's code, keyboard layouts, build configuration,
+tests and software documentation. This includes Studio, Mobile, the renderer,
+the keyboard optimizer and the tools that generate study sheets.
+
+Language and learning materials — CC BY-SA 4.0 (see LICENSE-CC-BY-SA-4.0)
+
+The Creative Commons Attribution-ShareAlike 4.0 International license covers
+copyrightable language and educational content in language/, reference/ and
+history/. This includes grammar and writing guides, the dictionary compilation,
+alphabet artwork, illustrations, readings and lessons. It also covers these
+materials when embedded in source files, bundled in apps or exported as
+study sheets. The code that displays or generates them remains under MIT.
+
+When redistributing both, follow each license for its respective material.
+For example, retain the MIT notice for the app and credit the included
+learning materials separately. A sample credit for an adapted study sheet:
+
+  Mirav Pocket Alphabet by veaxess, https://github.com/veaxess/mirav
+  Licensed under CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+  Changes: revised the captions and updated the illustrations.
+
+Adjust the credit to reflect the actual work, creators and changes. Retain
+any supplied notices and indicate previous modifications. Share adaptations
+under CC BY-SA 4.0 or another license permitted by its ShareAlike terms.
+
+These terms do not restrict speaking Mirav, writing original texts in it or
+independently implementing its rules. They apply only where permission is
+required under copyright or similar rights.

@@ -1,0 +1,155 @@
+.mirav-lib {
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.55;
+  padding-bottom: 24px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mirav-lib * { box-sizing: border-box }
+.mirav-lib button, .mirav-lib summary {
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  touch-action: manipulation;
+}
+.mirav-lib :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.mirav-lib button:active { opacity: .65 }
+.mirav-lib :is(h1,h2,h3,p) { margin: 0 }
+.mirav-lib h1 { font-size: 34px; letter-spacing: -.045em; scroll-margin-top: 60px }
+.mirav-lib h2 { font-size: 18px; letter-spacing: -.02em }
+.mirav-lib h3 { margin: 22px 0 10px; font-size: 16px }
+.mirav-lib h3::first-letter { text-transform: uppercase }
+.mirav-lib p { margin: 14px 0; color: #ccc }
+.mirav-lib small { color: var(--muted); font-size: 12px; font-weight: 500 }
+.mirav-lib .lib-title, .mirav-lib .lib-bar, .mirav-lib .lib-viewer :is(header,footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.mirav-lib .lib-title { margin: 8px 0 16px }
+.mirav-lib .lib-title small, .mirav-lib .lib-forms small {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-weight: 650;
+  font-size: 11px;
+}
+.mirav-lib .lib-index, .mirav-lib .lib-gallery, .mirav-lib .lib-pairs { display: grid; gap: 9px }
+.mirav-lib .lib-index button, .mirav-lib .lib-gallery button, .mirav-lib .lib-pairs > div {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  min-width: 0;
+}
+.mirav-lib .lib-index button {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  text-align: left;
+  align-items: center;
+  padding: 13px 16px;
+  gap: 12px 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.mirav-lib .lib-index small { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 650 }
+.mirav-lib .lib-index strong { display: block; color: white; font-size: 18px; letter-spacing: -.025em }
+.mirav-lib .lib-index [aria-hidden] { font-size: 24px }
+.mirav-lib .lib-index .lib-script { grid-column: 1 / -1; justify-self: center }
+.mirav-lib .lib-script { display: block; max-width: 100%; mix-blend-mode: screen }
+.mirav-lib .lib-script svg { display: block; width: 100%; height: auto }
+.mirav-lib .lib-bar, .mirav-lib .lib-search, .mirav-lib .lib-forms {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #000;
+}
+.mirav-lib .lib-bar { height: 52px; border-bottom: 1px solid var(--line) }
+.mirav-lib .lib-bar button, .mirav-lib .lib-action, .mirav-lib .lib-viewer button {
+  color: var(--accent);
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 48px;
+}
+.mirav-lib .lib-search, .mirav-lib .lib-forms { top: 52px; z-index: 1; padding: 10px 0; border-bottom: 1px solid var(--line) }
+.mirav-lib .lib-forms > div, .mirav-lib .lib-pairs > div { display: flex }
+.mirav-lib .lib-forms span:not(.lib-script), .mirav-lib .lib-pairs button {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  grid-template-rows: 52px auto;
+  font-size: 14px;
+}
+.mirav-lib .lib-pairs { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px }
+.mirav-lib .lib-pairs button { padding: 0 3px 7px; border-radius: 13px; grid-template-rows: 46px auto }
+.mirav-lib .lib-pairs [aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--accent); background: #321517; color: var(--accent) }
+.mirav-lib .lib-search input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  font: inherit;
+  font-size: 16px;
+  color: white;
+  color-scheme: dark;
+  caret-color: var(--accent);
+}
+.mirav-lib .lib-entry {
+  display: grid;
+  grid-template-columns: 40% minmax(0,1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.mirav-lib .lib-entry strong, .mirav-lib .lib-line strong { color: white; font-size: 16px }
+.mirav-lib .lib-action { width: 100%; margin-top: 12px; background: var(--panel); border-radius: 12px }
+.mirav-lib details { border-bottom: 1px solid var(--line) }
+.mirav-lib summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 0; font-weight: 650; font-size: 16px }
+.mirav-lib summary::after { content: '+'; color: var(--accent); font-size: 20px; line-height: 1 }
+.mirav-lib details[open] > summary::after { content: '−' }
+.mirav-lib details[open] { padding-bottom: 10px }
+.mirav-lib article strong, .mirav-lib article th { color: white }
+.mirav-lib article ul { color: #ccc; padding-left: 20px }
+.mirav-lib article li { margin: 10px 0 }
+.mirav-lib article li::marker, .mirav-lib article code { color: #ff8588 }
+.mirav-lib article code { font: inherit; font-weight: 550 }
+.mirav-lib .lib-link { display: inline; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.mirav-lib .lib-table, .mirav-lib pre, .mirav-lib .lib-scroll { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent }
+.mirav-lib .lib-table, .mirav-lib pre { border-radius: 10px; background: var(--panel); margin: 14px 0; overflow-wrap: normal }
+.mirav-lib pre { padding: 12px; font-size: 13px }
+.mirav-lib table { border-collapse: collapse; width: 100%; font-size: 14px; color: #ccc }
+.mirav-lib :is(th,td) { text-align: left; vertical-align: top; padding: 9px; min-width: 78px; border-bottom: 1px solid var(--line) }
+.mirav-lib .lib-toggle { display: flex; align-items: center; gap: 8px; min-height: 52px; color: var(--muted) }
+.mirav-lib .lib-toggle input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent) }
+.mirav-lib .lib-line { padding: 16px 0; color: var(--muted) }
+.mirav-lib .lib-line + .lib-line { border-top: 1px solid var(--line) }
+.mirav-lib .lib-scroll { margin-bottom: 8px }
+.mirav-lib .lib-scroll .lib-script { max-width: none }
+.mirav-lib .lib-gallery { grid-template-columns: repeat(2,minmax(0,1fr)) }
+.mirav-lib .lib-gallery button { padding: 9px; font-size: 13px }
+.mirav-lib .lib-gallery img { display: block; width: 100%; height: 105px; object-fit: contain; margin-bottom: 8px; background: black; border-radius: 8px }
+.mirav-lib .lib-viewer {
+  width: min(100%,600px);
+  height: 94dvh;
+  max-width: 100%;
+  max-height: 100%;
+  background: #000;
+  color: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0;
+}
+.mirav-lib .lib-viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto }
+.mirav-lib .lib-viewer::backdrop { background: #000e }
+.mirav-lib .lib-viewer :is(header,footer) { padding: 6px 16px; background: var(--panel) }
+.mirav-lib .lib-viewer footer { justify-content: center }
+.mirav-lib .lib-viewer button:disabled { color: #666 }
+.mirav-lib .lib-canvas { overflow: auto; overscroll-behavior: contain; display: flex }
+.mirav-lib .lib-canvas img { flex: none; max-width: none; height: auto; align-self: flex-start; margin: auto }

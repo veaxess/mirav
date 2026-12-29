@@ -1,0 +1,96 @@
+.writer {
+  --rule: #303030;
+  --muted: #aaa;
+  background: #000;
+  color: #fafafa;
+  accent-color: var(--accent);
+}
+.writer[data-reference=false] { grid-template-columns: minmax(0,1fr) }
+.writer article { gap: 12px; padding: clamp(16px,2.3vw,36px) }
+.writer .row { gap: 7px }
+.writer h2 { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .16em }
+.writer h2::before { content: ''; width: 7px; height: 7px; background: var(--accent); transform: rotate(45deg); margin-left: 2px }
+.writer .canvas-tools h2::before { background: transparent; outline: 1px solid var(--accent) }
+.writer :is(button,textarea,.lookup,.workspace) { border-radius: 4px }
+.writer :is(.writer-tools,.canvas-tools,.reference-tabs,.writer-options > .row,.session) button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 34px; padding: 6px 10px; font-size: 12px; font-weight: 550;
+}
+.writer button[aria-expanded=true],.writer button[aria-pressed=true] {
+  color: var(--accent); background: #190808; border-color: var(--accent); box-shadow: none;
+}
+.writer button.primary { background: white; color: black; border-color: white }
+.writer button.primary:hover:not(:disabled) { background: var(--accent); border-color: var(--accent) }
+.writer button:disabled { opacity: .48 }
+.writer textarea {
+  background: #0b0b0b; caret-color: var(--accent); padding: 14px 17px;
+  min-height: 110px; height: clamp(120px,17dvh,220px); line-height: 1.55;
+  border-color: var(--rule); flex-shrink: 0;
+}
+.writer textarea:focus { outline: none; border-color: var(--accent) }
+.writer textarea::placeholder { color: #929292 }
+.writer [role=status] { overflow-wrap: anywhere }
+.writer summary,.writer p { color: var(--muted) }
+.writer summary { padding-block: 7px; font-size: 12px }
+.writer summary:hover,.writer details[open] summary { color: white }
+.writer summary::marker { color: var(--accent) }
+.writer .writer-options details[open] { flex-basis: 100% }
+.writer .keyboard { margin-block: 16px }
+.writer .session { padding: 12px 0 0; border: 0; border-top: 1px solid var(--rule); font-size: 12px }
+.writer .session p { font-size: 12px }
+.writer .canvas-tools { border-top: 1px solid var(--rule); padding-top: 15px; margin-top: 4px }
+.writer .zoom { color: #ddd; font-size: 12px; font-variant-numeric: tabular-nums }
+.writer .zoom output { min-width: 4ch; white-space: nowrap }
+.writer .zoom input { width: clamp(86px,10vw,155px); min-height: 28px }
+.writer .exports { margin-left: 6px }
+.writer .workspace {
+  display: flex; flex-direction: column; align-items: flex-start;
+  border-color: var(--rule); min-height: clamp(290px,40dvh,620px);
+  padding: clamp(12px,2vw,30px); max-height: 82dvh; overscroll-behavior-inline: contain;
+}
+.writer .workspace img { flex: none; max-width: none }
+.writer .empty-canvas { margin: auto; text-align: center; font-size: 13px; color: var(--muted) }
+.writer .empty-canvas span {
+  display: grid; place-items: center; margin: 0 auto 24px; width: 34px; height: 34px;
+  border: 1px solid #666; transform: rotate(45deg);
+}
+.writer .empty-canvas span::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--accent) }
+.writer aside { border-color: var(--rule); padding: 0 18px 24px; scrollbar-width: thin; scrollbar-color: #555 black }
+.writer .reference-tabs { position: sticky; top: 0; padding: 20px 0 12px; background: black; border-bottom: 1px solid var(--rule); z-index: 1 }
+.writer .reference-tabs button[aria-pressed] { flex: 1 }
+.writer aside h3 { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase }
+.writer aside h3::after { content: ''; flex: 1; height: 1px; background: var(--rule) }
+.writer .keys button,.writer .entry { border-color: var(--rule); background: #090909 }
+.writer .keys button:hover,.writer .entry:hover { border-color: var(--accent); color: var(--accent) }
+.writer .keys svg { width: 30px; margin-bottom: 4px }
+.writer .entry { grid-template-columns: 32% 24% 1fr; gap: 4px; padding: 6px; font-size: 12px }
+.writer .entry img { max-width: 100% }
+.writer .entry span { color: #ccc }
+.writer .lookup { font-size: 16px }
+
+body:has(.writer[data-focus=true]) { overflow: hidden }
+body:has(.writer[data-focus=true]) header { display: none }
+.writer[data-focus=true] { position: fixed; inset: 0; z-index: 1000; overflow: auto; height: 100dvh; overscroll-behavior: contain }
+.writer[data-focus=true] article { width: min(100%,1280px); margin-inline: auto; min-height: 100dvh; padding-block: clamp(18px,4dvh,60px) }
+.writer[data-focus=true] textarea { height: 25dvh; background: black; font-size: clamp(18px,2vw,26px) }
+.writer[data-focus=true] .workspace { border-color: transparent; padding-inline: 0 }
+
+@media(max-width: 760px) {
+  .writer article { padding: 16px 12px; gap: 10px }
+  .writer aside { border-left: none; border-top: 1px solid var(--rule); padding-inline: 14px }
+  .writer .reference-tabs { padding-top: 12px }
+  .writer .workspace { min-height: 34dvh }
+  .writer .row button:not(.keyrow button) { min-height: 38px; padding-inline: 8px }
+  .writer .exports { margin-left: 0 }
+  .writer .zoom { width: 100%; order: 1 }
+  .writer .zoom input { flex: 1; min-width: 46px }
+  .writer .keyboard .keyrow button { min-height: 40px }
+}
+@media(max-width: 520px) {
+  .writer .writer-tools h2 { flex-basis: 100%; margin-bottom: 4px }
+  .writer .writer-tools .spacer { display: none }
+  .writer .writer-tools button { flex: auto }
+  .writer .writer-options > .row > .spacer { display: none }
+  .writer .writer-options > .row > details { width: 100% }
+  .writer .exports svg { display: none }
+}
